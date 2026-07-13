@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>預覽模式｜初級受印考試準備馬拉松</title>
+    <style>
+      :root {
+        --ink: #243040;
+        --muted: #657184;
+        --line: #d9e0e8;
+        --blue: #3578e5;
+        --panel: #fff;
+        --paper: #fffaf0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 210, 92, 0.36), transparent 30rem),
+          linear-gradient(180deg, #e7f5ff 0%, var(--paper) 60%, #fff 100%);
+      }
+
+      main {
+        width: min(100%, 720px);
+        margin: 0 auto;
+        padding: 28px 16px 40px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 9vw, 3.2rem);
+        line-height: 1.1;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 16px;
+        color: var(--ink);
+        background: var(--panel);
+        text-decoration: none;
+        box-shadow: 0 12px 28px rgba(36, 48, 64, 0.1);
+      }
+
+      strong {
+        font-size: 1.08rem;
+      }
+
+      span {
+        color: var(--blue);
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>預覽模式</h1>
+      <p>點選下方階段即可查看畫面。預覽模式不會建立學生、不會儲存 localStorage，也不會同步到 Google Sheet。</p>
+
+      <section class="grid" aria-label="預覽階段">
+        <a href="index.html?preview=1&date=2026-07-14&progress=0">
+          <strong>0 / 20 題</strong>
+          <span>7 月 14 日</span>
+        </a>
+        <a href="index.html?preview=1&date=2026-07-14&progress=5">
+          <strong>5 / 20 題</strong>
+          <span>完成第一段</span>
+        </a>
+        <a href="index.html?preview=1&date=2026-07-15&progress=10">
+          <strong>10 / 20 題</strong>
+          <span>完成一半</span>
+        </a>
+        <a href="index.html?preview=1&date=2026-07-16&progress=15">
+          <strong>15 / 20 題</strong>
+          <span>最後一段</span>
+        </a>
+        <a href="index.html?preview=1&date=2026-07-17&progress=20&finish=1">
+          <strong>20 / 20 題</strong>
+          <span>過關動畫</span>
+        </a>
+        <a href="index.html?preview=1&date=2026-07-18&progress=20">
+          <strong>考試日完成狀態</strong>
+          <span>7 月 18 日</span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>

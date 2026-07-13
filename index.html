@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>初級受印考試準備馬拉松</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">2026.07.18 考試挑戰</p>
+        <h1>初級受印考試準備馬拉松</h1>
+        <p id="dateLine" class="date-line"></p>
+        <p id="previewBadge" class="preview-badge" hidden>預覽模式：不會儲存或同步資料</p>
+      </section>
+
+      <section id="nameGate" class="name-gate" hidden>
+        <div class="panel">
+          <h2>先輸入你的名字</h2>
+          <p>只需要姓名或暱稱，用來記錄這台裝置上的背題進度。</p>
+          <label for="displayNameInput">姓名或暱稱</label>
+          <input id="displayNameInput" maxlength="30" autocomplete="name" placeholder="例如：小明" />
+          <p id="nameError" class="form-error" role="alert"></p>
+          <button id="createStudentButton" class="primary-button">開始挑戰</button>
+          <p id="createStatus" class="sync-line"></p>
+        </div>
+      </section>
+
+      <section id="gameView" hidden>
+        <div class="stats-grid">
+          <article>
+            <span>目前完成</span>
+            <strong id="progressText">0 / 20 題</strong>
+          </article>
+          <article>
+            <span>今日目標</span>
+            <strong id="todayRange">第 1–5 題</strong>
+          </article>
+          <article>
+            <span>倒數</span>
+            <strong id="countdownText">距離考試還有 4 天</strong>
+          </article>
+        </div>
+
+        <section class="track-card" aria-label="馬拉松進度跑道">
+          <div class="track-labels">
+            <span>起點</span>
+            <span>終點</span>
+          </div>
+          <div class="track">
+            <div class="track-fill" id="trackFill"></div>
+            <div class="marker marker-0">0</div>
+            <div class="marker marker-25">5</div>
+            <div class="marker marker-50">10</div>
+            <div class="marker marker-75">15</div>
+            <div class="marker marker-100">20</div>
+            <div id="runner" class="runner" aria-hidden="true">
+              <img class="runner-image" src="assets/sheep.png" alt="" />
+            </div>
+            <div class="finish-line"></div>
+          </div>
+        </section>
+
+        <section class="message-panel">
+          <h2 id="statusTitle">馬拉松挑戰即將開始！</h2>
+          <p id="mainMessage">7 月 14 日開始，每天完成 5 題，向終點前進！</p>
+          <p id="encouragementText" class="encouragement"></p>
+          <p id="syncStatus" class="sync-line"></p>
+        </section>
+
+        <button id="completeButton" class="complete-button">我今天的 5 題背完了！</button>
+        <button id="switchUserButton" class="subtle-button">這不是我／更換使用者</button>
+      </section>
+
+      <section id="finishOverlay" class="finish-overlay" hidden>
+        <div class="finish-card">
+          <div class="trophy">🏆</div>
+          <h2>闖關成功！</h2>
+          <p>20 題全部完成</p>
+          <p id="finalDate"></p>
+          <button id="closeFinishButton" class="finish-close-button">查看完整畫面</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

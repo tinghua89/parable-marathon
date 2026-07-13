@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>學生進度管理</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header>
+        <p class="eyebrow">管理頁面</p>
+        <h1>學生進度總覽</h1>
+        <p>此頁面不放在學生遊戲入口中，需輸入管理密碼後才會讀取名單。</p>
+      </header>
+
+      <section id="loginPanel" class="panel">
+        <label for="adminPassword">管理密碼</label>
+        <div class="login-row">
+          <input id="adminPassword" type="password" autocomplete="current-password" />
+          <button id="loginButton">查看資料</button>
+        </div>
+        <p id="loginMessage" class="message" role="alert"></p>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="summary-grid">
+          <article><span>學生總數</span><strong id="totalStudents">0</strong></article>
+          <article><span>已完成</span><strong id="completedStudents">0</strong></article>
+          <article><span>今天已完成</span><strong id="completedToday">0</strong></article>
+          <article><span>平均進度</span><strong id="averageProgress">0%</strong></article>
+        </div>
+
+        <section class="panel tools">
+          <input id="searchInput" placeholder="搜尋姓名或 Student ID" />
+          <select id="statusFilter" aria-label="依狀態篩選">
+            <option value="">全部狀態</option>
+            <option>尚未開始</option>
+            <option>進行中</option>
+            <option>今日已完成</option>
+            <option>進度落後</option>
+            <option>已完成</option>
+          </select>
+          <button id="refreshButton">重新整理</button>
+        </section>
+
+        <p id="lastUpdated" class="message"></p>
+
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>姓名</th>
+                <th>進度</th>
+                <th>百分比</th>
+                <th>最後題目</th>
+                <th>最後完成日期</th>
+                <th>今日完成</th>
+                <th>狀態</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
