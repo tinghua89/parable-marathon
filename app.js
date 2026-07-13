@@ -232,9 +232,13 @@ function render() {
     setMessage("今天先完成下一段", `今天先完成${ranges[nextIndex]}。`);
   }
 
-  elements.encouragementText.textContent = completed >= 20
-    ? "你已經完成全部準備！"
-    : completed > 0 ? stageMessages[completed] || randomCheer() : randomCheer();
+  if (completed >= 20 && today === EXAM_DATE) {
+    elements.encouragementText.hidden = false;
+    elements.encouragementText.textContent = "一起成為受印的神的家人";
+  } else {
+    elements.encouragementText.hidden = completed >= 20;
+    elements.encouragementText.textContent = completed > 0 ? stageMessages[completed] || randomCheer() : randomCheer();
+  }
 
   if (completed >= 20) {
     elements.finalDate.textContent = `完成日期：${formatDisplayDate(state.finalCompletionDate || state.lastCompletionDate || today)}`;
