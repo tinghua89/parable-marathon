@@ -77,6 +77,9 @@ function init() {
     elements.switchUserButton.hidden = true;
     render();
     elements.syncStatus.textContent = "預覽模式中，這個畫面不會儲存或同步資料。";
+    if (urlParams.get("celebrate") === "1") {
+      window.setTimeout(() => previewCelebration(), 350);
+    }
     return;
   }
 
@@ -97,6 +100,13 @@ function verifyRunnerImage() {
   elements.runnerImage.addEventListener("error", () => {
     elements.syncStatus.textContent = "綿羊圖片載入失敗，請確認 assets/sheep.png 是否存在。";
   });
+}
+
+function previewCelebration() {
+  const completed = clampProgress(state.completedQuestions);
+  elements.runner.classList.remove("is-running");
+  requestAnimationFrame(() => elements.runner.classList.add("is-running"));
+  celebrate(completed === 20);
 }
 
 function buildPreviewState() {
