@@ -232,7 +232,9 @@ function render() {
     setMessage("今天先完成下一段", `今天先完成${ranges[nextIndex]}。`);
   }
 
-  elements.encouragementText.textContent = completed > 0 ? stageMessages[completed] || randomCheer() : randomCheer();
+  elements.encouragementText.textContent = completed >= 20
+    ? "你已經完成全部準備！"
+    : completed > 0 ? stageMessages[completed] || randomCheer() : randomCheer();
 
   if (completed >= 20) {
     elements.finalDate.textContent = `完成日期：${formatDisplayDate(state.finalCompletionDate || state.lastCompletionDate || today)}`;
